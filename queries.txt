@@ -1,0 +1,39 @@
+-- Step 1: Create Table
+CREATE TABLE student(
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  age INTEGER,
+  course TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Step 2: Insert Records
+INSERT INTO student (name, email, age, course)
+VALUES
+('Aarav Sharma', 'aarav@gmail.com', 21, 'Computer Science'),
+('Diya Patel', 'diya@gmail.com', 19, 'Data Science'),
+('Rohan Verma', 'rohan@gmail.com', 23, 'Computer Science'),
+('Ananya Singh', 'ananya@gmail.com', 20, 'AI & ML'),
+('Karan Mehta', 'karan@gmail.com', 22, 'Data Science');
+
+-- Step 3: Read Data
+SELECT * FROM student;
+
+SELECT * FROM student WHERE age > 20;
+
+SELECT name, email FROM student;
+
+SELECT * FROM student WHERE course = 'Computer Science';
+
+-- Step 4: Update Data
+UPDATE student SET age = 24 WHERE name = 'Rohan Verma';
+
+UPDATE student SET course = 'Full Stack Development' WHERE course = 'Data Science';
+
+-- Step 5: Delete Data
+DELETE FROM student WHERE id = 2;
+
+
+DELETE FROM student WHERE age < 20;
+
